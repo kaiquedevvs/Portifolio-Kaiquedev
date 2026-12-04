@@ -20,13 +20,13 @@
   new ResizeObserver(resize).observe(hero);
   resize();
   function wake(){if(!raf && visible && !document.hidden) raf=requestAnimationFrame(draw);}
-  function bubble(cx,cy,r,angle,stretch,time,opacity){
+  function bubble(cx,cy,r,angle,stretch,time,opacity,verticalScale=1){
     if(r<1 || !pilot.naturalWidth)return;
     ctx.save();
     ctx.globalAlpha=opacity;
     ctx.translate(cx,cy);
     ctx.rotate(angle);
-    ctx.scale(1+stretch,1-stretch*.55);
+    ctx.scale(1+stretch,(1-stretch*.55)*verticalScale);
     ctx.beginPath();
     for(let k=0;k<=72;k++){
       const a=k*Math.PI/36;
@@ -68,7 +68,7 @@
     x+=dx*ease;y+=dy*ease;
     strength+=(Number(active)-strength)*(reduced.matches?1:1-Math.exp(-dt/70));
     const radius = (usingTouch
-      ? Math.min(region.width*.39,photoBox.w*.45,176)
+      ? Math.min(region.width*.41,photoBox.w*.46,200)
       : Math.max(46,Math.min(region.width*.105,photoBox.w*.33,136))) * strength;
     ctx.clearRect(0,0,region.width,region.height);
     if(!reduced.matches && active && Math.hypot(dx,dy)>45 && drops.length<2){
@@ -79,7 +79,8 @@
       bubble(d.x,d.y,d.r*(1-d.age/200),0,0,now/400,.62);
       if(d.age>=200)drops.splice(i,1);
     }
-    bubble(x,y,radius,Math.atan2(dy,dx),Math.min(.25,Math.hypot(dx,dy)/260),reduced.matches?0:now/720,1);
+    bubble(x,y,radius,usingTouch?0:Math.atan2(dy,dx),
+      usingTouch?0:Math.min(.25,Math.hypot(dx,dy)/260),reduced.matches?0:now/720,1,usingTouch?1.12:1);
     if(guided || active&&!reduced.matches || strength>.012&&!active || drops.length) wake();
   }
   function aim(e){
@@ -105,35 +106,59 @@
     hide();
     ctx.clearRect(0,0,region.width,region.height);
   }
-  hero.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'touch') { usingTouch=false; aim(e); return; }
-    engaged=true;
-    clearLens();
-    if (!e.isPrimary || !button.contains(e.target)) {gesture=null;return;}
-    usingTouch=true;
-    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,kind:'pending'};
-    holdTimer=setTimeout(()=>{if(gesture?.kind==='pending'){gesture.kind='hold';aim(e);}},140);
-  });
-  hero.addEventListener('pointermove', e => {
-    if(e.pointerType !== 'touch'){usingTouch=false;aim(e);return;}
-    if(!gesture || gesture.id!==e.pointerId || gesture.kind==='scroll')return;
-    const dx=Math.abs(e.clientX-gesture.x), dy=Math.abs(e.clientY-gesture.y);
-    if(dy>8 && dy>dx){
-      gesture.kind='scroll';clearLens();return;
-    }
-    if(dx>8 && dx>dy){clearTimeout(holdTimer);gesture.kind='explore';}
-    if(gesture.kind==='explore' || gesture.kind==='hold')aim(e);
-  });
-  hero.addEventListener('pointerup', e => {
-    if(e.pointerType!=='touch')return;
-    clearTimeout(holdTimer);
-    if(gesture?.kind==='pending'){
-      aim(e);tapTimer=setTimeout(hide,600);
-    } else hide();
+  // A vertical swipe scrolls natively. A hold or horizontal drag locks exploration until release.
+  const passive = {passive:true};
+  function touchAim(point){
+    resizePosition();
+    const px=point.clientX-region.left, py=point.clientY-region.top;
+    tx=px;
+    ty=py-Math.min(22,region.width*.045);
+    if(!active){x=tx;y=ty;}
+    active=true;wake();
+  }
+  function cancelTouch(){
     gesture=null;
-  });
-  hero.addEventListener('pointercancel',()=>{gesture=null;clearLens();});
-  hero.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')hide();});
+    clearLens();
+  }
+  hero.addEventListener('touchstart',e=>{
+    usingTouch=true;engaged=true;cancelTouch();
+    if(e.touches.length!==1 || e.target.closest('a'))return;
+    const point=e.touches[0], box=button.getBoundingClientRect();
+    if(point.clientX<box.left || point.clientX>box.right || point.clientY<box.top || point.clientY>box.bottom)return;
+    gesture={id:point.identifier,x:point.clientX,y:point.clientY,kind:'pending'};
+    holdTimer=setTimeout(()=>{
+      if(gesture?.kind==='pending'){gesture.kind='explore';touchAim(point);}
+    },240);
+  },passive);
+  hero.addEventListener('touchmove',e=>{
+    if(!gesture)return;
+    const point=e.touches[0];
+    if(e.touches.length!==1 || point.identifier!==gesture.id){cancelTouch();return;}
+    const dx=Math.abs(point.clientX-gesture.x), dy=Math.abs(point.clientY-gesture.y);
+    if(gesture.kind==='pending'){
+      if(dy>=7 && dy>=dx){cancelTouch();return;}
+      if(dx>=8 && dx>dy){
+        clearTimeout(holdTimer);
+        gesture.kind='explore';
+      }
+    }
+    if(gesture.kind==='explore'){
+      if(!e.cancelable){cancelTouch();return;}
+      e.preventDefault();
+      touchAim(point);
+    }
+  },{passive:false});
+  hero.addEventListener('touchend',e=>{
+    if(!gesture)return;
+    clearTimeout(holdTimer);
+    if(gesture.kind==='pending'){touchAim(e.changedTouches[0]);tapTimer=setTimeout(hide,1100);}
+    else hide();
+    gesture=null;
+  },passive);
+  hero.addEventListener('touchcancel',cancelTouch,passive);
+  window.addEventListener('scroll',()=>{if(usingTouch && (gesture||active))cancelTouch();},passive);
+  hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){usingTouch=false;aim(e);}});
+  hero.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide();});
   function sweep(){
     resize();guided=true;active=true;demoStart=performance.now();
     x=photoBox.x+photoBox.w*.3;y=photoBox.y+photoBox.h*.68;wake();
