@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eceae3"><meta name="description" content="Portfólio de Kaique Dev. Aplicativos, sites animados, portfólios e criação de imagens. Conheça Investment e Andrea Rações.">
+<title>Kaique Dev — Portfólio</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="motion.css"><script defer src="main.js"></script><script defer src="motion.js"></script><script defer src="studio.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.7" cy="6.5" r=".8" fill="currentColor"/></symbol><symbol id="wa" viewBox="0 0 24 24"><path d="M20.8 11.6a8.9 8.9 0 0 1-13.1 8.1L3 21l1.3-4.6a8.9 8.9 0 1 1 16.5-4.8Z"/><path fill="currentColor" stroke="none" d="M8.1 7.2c-.6.2-1.1 1-1 2 .2 2.9 4.1 6.9 7.3 7.3 1.1.1 2.2-.7 2.4-1.6.1-.5 0-.7-.3-.9l-2-1c-.4-.1-.6 0-.8.3l-.7.8a8.4 8.4 0 0 1-3.4-3.1l.7-.9c.2-.3.3-.5.1-.9l-.9-1.9c-.2-.4-.9-.3-1.4-.1Z"/></symbol></svg>
+<div class="intro" aria-hidden="true"><div>KAIQUE<br>DEV</div><i></i></div>
+<main>
+<header class="hero" id="inicio">
+<div class="signature"><h1>KAIQUE<br>DEV</h1><p>Desenvolvedor web · Criador de aplicativos</p></div>
+<a class="folio" href="#trabalhos">Portfólio</a>
+<button type="button" class="portrait" aria-label="Explorar o retrato com a bolha de piloto"><img class="base-photo" src="assets/retrato.webp" width="1122" height="1402" alt="Kaique Dev" fetchpriority="high" draggable="false"><img class="racer" src="assets/piloto.webp" alt="" draggable="false"></button><canvas id="liquid" aria-hidden="true"></canvas>
+
+
+<nav class="social" aria-label="Redes sociais"><a href="https://www.instagram.com/kaiqueroti/" target="_blank" rel="noopener" aria-label="Instagram de Kaique"><svg><use href="#ig"/></svg></a><a href="https://wa.me/5581989838688" target="_blank" rel="noopener" aria-label="Conversar com Kaique no WhatsApp"><svg><use href="#wa"/></svg></a></nav>
+</header>
+<section id="sobre" class="journey"><h2 class="reveal">Meu percurso</h2><div class="path">
+<svg viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true"><path d="M52 0 C15 65 26 95 52 130 S94 218 50 300 S18 410 50 475 S82 552 47 600"/></svg>
+<article class="reveal"><h3>Sites e portfólios</h3><p>Crio páginas para apresentar pessoas, marcas e projetos, com animações que acompanham a navegação.</p></article>
+<article class="reveal"><h3>Aplicativos</h3><p>Desenvolvo aplicativos sob medida para diferentes ideias, públicos e necessidades, da primeira tela à experiência de uso.</p></article>
+<article class="reveal"><h3>Criação visual</h3><p>Crio e edito imagens para dar identidade a cada projeto.</p></article></div></section>
+<section class="atelier" aria-labelledby="services-title">
+<div class="atelier-shell">
+<header><h2 id="services-title">Especialidades</h2><span class="studio-mark" aria-hidden="true">✳</span></header>
+<div class="workbench"><div class="discipline-menu" role="tablist" aria-label="Explorar especialidades">
+<button role="tab" id="tab-web" aria-selected="true" aria-controls="instrument" data-mode="0"><span>Web</span><i></i></button>
+<button role="tab" id="tab-app" aria-selected="false" aria-controls="instrument" data-mode="1" tabindex="-1"><span>Aplicativos</span><i></i></button>
+<button role="tab" id="tab-image" aria-selected="false" aria-controls="instrument" data-mode="2" tabindex="-1"><span>Imagem</span><i></i></button>
+</div><div id="instrument" role="tabpanel" aria-labelledby="tab-web" tabindex="0">
+<div class="stage" aria-hidden="true">
+<div class="editor"><div class="chrome"><i></i><i></i><i></i><span id="filename">portfolio.tsx</span></div><pre><code></code><b class="caret"></b></pre></div>
+<div class="output"><div class="mini-web"><small>KAIQUE DEV</small><strong>Portfólio</strong><img src="assets/retrato.webp" alt=""><i></i></div>
+<div class="phone"><span class="speaker"></span><div class="apk"><b>app.apk</b><span>Baixando</span><i></i></div><div class="phone-app"><small>Investment</small><b>Visão geral</b><span>Saldo disponível</span><strong>R$ 3.820</strong><div class="chart"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
+<div class="comparison"><div class="sample"><img src="assets/kaique.png" alt=""><canvas width="24" height="30"></canvas><i></i></div><div class="legend"><span>Original pixelado</span><span>Alta definição</span></div></div>
+</div>
+<div class="instrument-caption"><strong>Interfaces em movimento</strong><p>Sites animados, páginas web e portfólios com transições desenhadas para cada interação.</p></div>
+</div></div></div></section>
+<section id="trabalhos" class="works"><h2>Trabalhos selecionados</h2>
+<article class="project reveal"><div><small>Site e aplicativo · Finanças</small><h3>Investment</h3><p>Criei o site e o aplicativo do Investment para acompanhar receitas, despesas, investimentos e metas financeiras.</p><button id="explore" data-preview="investment">Experimentar o painel</button> <a class="subtle" href="https://investmentcontrole.netlify.app/" target="_blank" rel="noopener">Visitar site</a></div><button class="cover finance" id="cover-demo" data-preview="investment" aria-label="Experimentar Investment"><img src="investment/assets/banner-v2.webp" alt="Investment — Planeje, invista, conquiste"></button></article>
+<article class="project reveal"><div><small>Portfólio artístico · Música</small><h3>Oplinio</h3><p>Criei o portfólio do Oplinio, cantor de brega e forró de Palmares. O site apresenta o artista, reúne fotos dos shows e facilita o contato para contratações.</p><button data-preview="oplinio">Explorar o portfólio</button> <a class="subtle" href="https://site-hosting-0adf79.netlify.app/" target="_blank" rel="noopener">Visitar site</a></div><button class="cover oplinio" data-preview="oplinio" aria-label="Explorar o portfólio do Oplinio"><img src="assets/oplinio.png" width="1347" height="579" alt="Capa do portfólio de Oplinio, com o cantor no palco" loading="lazy"></button></article>
+<article class="project reveal"><div><small>Aplicativo · Comércio</small><h3>Andrea Rações</h3><p>Um aplicativo para a casa de rações controlar o estoque e receber pedidos. Os clientes consultam os produtos, fazem compras e enviam encomendas pelo celular.</p></div><div class="cover"><img src="assets/andrea.webp" alt="Loja Andrea Rações aberta no celular ao lado da marca no computador" loading="lazy"></div></article></section>
+<footer class="reveal"><h2>Vamos trabalhar<br><em>juntos?</em></h2><div><a href="https://wa.me/5581989838688" class="cta" target="_blank" rel="noopener">Conversar no WhatsApp</a><a class="subtle" href="https://www.instagram.com/kaiqueroti/" target="_blank" rel="noopener">@Kaiqueroti</a></div></footer></main>
+<dialog aria-labelledby="demo-title"><header><div><strong id="demo-title">Investment</strong><small>Painel v7 · Dados fictícios</small></div><button id="close">Fechar</button></header><div id="viewport"></div><a href="https://investmentcontrole.netlify.app/" target="_blank" rel="noopener">Abrir o site original</a></dialog>
+</body></html>
+
