@@ -11,7 +11,7 @@ const copy=[
 ['Conheça os cuidados disponíveis e escolha um horário para conversar sobre sua rotina.','Converse sobre sua rotina antes de escolher o cuidado.','Avaliação das necessidades da sua pele.','Escolha um horário para uma pausa na semana.'],
 ['Do primeiro esboço à montagem, desenhamos móveis para a sua rotina.','Planeje a circulação e o espaço dos eletrodomésticos.','Organize prateleiras e gavetas conforme seu uso.','Compare tons, texturas e acabamentos.'],
 ['Organize sua visita à oficina com o modelo, ano e quilometragem do carro.','Planeje os itens da próxima revisão.','Descreva ruídos e mudanças ao dirigir.','Consulte os produtos adequados ao seu modelo.']];
-for(const d of [['','Kaique Dev','Sites para empresas','Seu próximo cliente está no celular.','','a1ff77','↗','Quero meu site'],...data]){
+for(const d of [['','Kaique Dev','Sites para empresas','Seu próximo cliente está no celular.','','a1ff77','↗','Quero meu site']]){
 const info=copy[data.indexOf(d)];const [slug,name,type,title,list,color,icon,cta]=d,dir='sites/'+slug,link='https://wa.me/'+phone+'?text='+encodeURIComponent('Olá, Kaique! Tenho interesse no site de R$ 297 + R$ 30 mensais'+(slug?' no estilo '+name:'')+'. Podemos conversar?');
 fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(dir+'/index.html',`<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>${name} · ${type}</title>
@@ -20,7 +20,8 @@ fs.writeFileSync(dir+'/index.html',`<!doctype html><html lang="pt-BR"><meta char
 <header><div><small>${type} · Campinas</small><h1>${title}</h1><p>${slug?info[0]:'Apresente seus serviços, fotos e área de atendimento em uma página com botão direto para o WhatsApp.'}</p>
 ${slug?'<b>Demonstração fictícia · Kaique Dev</b><br>':'<b>R$ 297 pela criação + R$ 30/mês de manutenção</b><p>Hospedagem inclusa na mensalidade. Domínio à parte.</p>'}
 <a class=btn href="${slug?'#contato':link}">${cta} ↗</a></div><div aria-hidden=true class=art>${icon}</div></header>
-<section id=modelos><small>${slug?'Nossos serviços':'Escolha uma demonstração fictícia'}</small>
-${slug?list.split('|').map((x,i)=>'<article><b>0'+(i+1)+'</b>'+x+'<p>'+info[i+1]+'</p></article>').join(''):data.map(([s,n,t])=>'<a class=row href="'+s+'/index.html">'+t+'<b>↗</b></a>').join('')}</section>
+<section id=modelos><small>${slug?'Nossos serviços':'Projetos reais da Kaique Dev'}</small>
+${slug?list.split('|').map((x,i)=>'<article><b>0'+(i+1)+'</b>'+x+'<p>'+info[i+1]+'</p></article>').join(''):'<a class=row href="https://kaiquedevvs.github.io/Portifolio-Kaiquedev/">Kaique Dev · Portfólio<b>↗</b></a><a class=row href="https://investmentcontrole.netlify.app/">Investment · Controle financeiro<b>↗</b></a><a class=row href="https://site-hosting-0adf79.netlify.app/">Oplinio · Shows e contratações<b>↗</b></a>'}</section>
 <footer id=contato><h2>${slug?'Quer um site como este?':'Como funciona?'}</h2><p>${slug?'Esta empresa é fictícia. Criação por R$ 297 e manutenção por R$ 30/mês. O botão abaixo abre uma conversa com a Kaique Dev sobre a criação do seu site.':'Você envia sua marca, fotos e serviços. Eu preparo a página, você revisa e combinamos a publicação. Antes de fechar, definimos prazo e o que a manutenção cobre.'}</p><a class=btn href="${link}">Falar com Kaique no WhatsApp ↗</a><p><a href="https://kaiquedevvs.github.io/Portifolio-Kaiquedev/">Conhecer meu portfólio</a></p></footer></html>`)
 }
+
